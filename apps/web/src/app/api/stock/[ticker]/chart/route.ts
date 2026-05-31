@@ -3,10 +3,11 @@ import { fmpFetch } from "@/lib/fmp";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { ticker: string } }
+  { params }: { params: Promise<{ ticker: string }> }
 ) {
   const range = req.nextUrl.searchParams.get("range") ?? "1Y";
-  const ticker = params.ticker.toUpperCase();
+  const { ticker: rawTicker } = await params;
+  const ticker = rawTicker.toUpperCase();
 
   const rangeMap: Record<string, { path: string; from?: string }> = {
     "1D": { path: `/historical-chart/5min/${ticker}` },

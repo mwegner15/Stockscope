@@ -3,10 +3,11 @@ import { fmpFetch } from "@/lib/fmp";
 
 export async function GET(
   _req: Request,
-  { params }: { params: { ticker: string } }
+  { params }: { params: Promise<{ ticker: string }> }
 ) {
+  const { ticker } = await params;
   try {
-    const data = await fmpFetch(`/quote/${params.ticker.toUpperCase()}`);
+    const data = await fmpFetch(`/quote/${ticker.toUpperCase()}`);
     return NextResponse.json(data[0] ?? null);
   } catch (err) {
     return NextResponse.json({ error: String(err) }, { status: 500 });

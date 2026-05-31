@@ -4,12 +4,13 @@ import { PriceChart } from "@/components/stock/price-chart";
 import { FinancialsTable } from "@/components/stock/financials-table";
 import { ValuationCard } from "@/components/stock/valuation-card";
 
-export default function OverviewPage({
+export default async function OverviewPage({
   params,
 }: {
-  params: { ticker: string };
+  params: Promise<{ ticker: string }>;
 }) {
-  const ticker = params.ticker.toUpperCase();
+  const { ticker: rawTicker } = await params;
+  const ticker = rawTicker.toUpperCase();
 
   return (
     <div className="space-y-6">

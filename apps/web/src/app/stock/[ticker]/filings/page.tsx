@@ -2,10 +2,11 @@
 
 import { FilingsPanel } from "@/components/stock/filings-panel";
 
-export default function FilingsPage({
+export default async function FilingsPage({
   params,
 }: {
-  params: { ticker: string };
+  params: Promise<{ ticker: string }>;
 }) {
-  return <FilingsPanel ticker={params.ticker.toUpperCase()} />;
+  const { ticker } = await params;
+  return <FilingsPanel ticker={ticker.toUpperCase()} />;
 }

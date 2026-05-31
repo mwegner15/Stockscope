@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
-export default function StockPage({ params }: { params: { ticker: string } }) {
-  redirect(`/stock/${params.ticker}/overview`);
+export default async function StockPage({ params }: { params: Promise<{ ticker: string }> }) {
+  const { ticker } = await params;
+  redirect(`/stock/${ticker}/overview`);
 }

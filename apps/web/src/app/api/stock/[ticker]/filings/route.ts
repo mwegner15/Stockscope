@@ -3,9 +3,10 @@ import { fmpFetch } from "@/lib/fmp";
 
 export async function GET(
   _req: Request,
-  { params }: { params: { ticker: string } }
+  { params }: { params: Promise<{ ticker: string }> }
 ) {
-  const ticker = params.ticker.toUpperCase();
+  const { ticker: rawTicker } = await params;
+  const ticker = rawTicker.toUpperCase();
   try {
     const data = await fmpFetch(`/sec_filings/${ticker}?limit=40`);
     return NextResponse.json(data ?? []);
