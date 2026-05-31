@@ -18,5 +18,12 @@
   "engines": {
     "node": ">=18",
     "pnpm": ">=9"
+  },
+  "pnpm": {
+    "ignoredBuiltDependencies": [
+      "@shopify/react-native-skia",
+      "sharp",
+      "unrs-resolver"
+    ]
   }
 }
