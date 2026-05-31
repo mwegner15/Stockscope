@@ -1,0 +1,56 @@
+# Python (legacy)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+build/
+.eggs/
+venv/
+.venv/
+env/
+
+# Node
+node_modules/
+.pnpm-store/
+
+# Next.js
+apps/web/.next/
+apps/web/out/
+
+# Expo / React Native
+apps/mobile/.expo/
+apps/mobile/dist/
+apps/mobile/ios/
+apps/mobile/android/
+
+# Build outputs
+dist/
+*.tsbuildinfo
+
+# Environment / secrets
+.env
+.env.local
+.env*.local
+*.env.local
+
+# Database (local dev only)
+*.db
+*.db-shm
+*.db-wal
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code
+.claude/
+
+# Turbo
+.turbo/
